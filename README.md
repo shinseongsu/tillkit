@@ -231,3 +231,20 @@ cargo build --release --locked -p tillkit
 ## 라이선스와 고지
 
 TillKit은 LTBox와 같은 [GPL-3.0-or-later](LICENSE)를 따릅니다. 원저작물과 제3자 구성 요소의 고지, LTBox에서 바뀐 내용은 [영문 README](READMEs/README_en-US.md)에 있습니다.
+
+## macOS에서 USB 연결 상태 확인
+
+저장소 루트에서 아래 Rust 예제를 실행하세요. 두 인수는 확인할 장치의 USB 공급업체 ID와 제품 ID입니다(16진수).
+
+```sh
+cargo run --locked -p ltbox-device --example macos_usb_check -- 05c6 9008
+```
+
+약 30초 동안 macOS의 USB 등록 정보를 0.5초 간격으로 61회 읽습니다. USB 장치를 직접 열거나 단말기에 명령을 보내지 않습니다. 일련번호와 원본 로그는 출력하거나 저장하지 않습니다.
+
+- `same registry entry`는 매번 같은 장치 항목 하나가 보였다는 뜻입니다.
+- `changed`는 장치가 나타나거나 사라졌거나 등록 ID가 바뀌었다는 뜻입니다.
+- `absent`는 일치하는 장치가 한 번도 보이지 않았다는 뜻입니다.
+- `multiple matches` 또는 `missing registry ID`이면 장치 하나의 연결 상태를 판별할 수 없습니다.
+
+표본 사이의 짧은 변화는 놓칠 수 있습니다. 이 결과만으로 ADB 연결, 데이터 전송, 펌웨어 호환성이나 설치 가능 여부를 판단할 수 없습니다.
