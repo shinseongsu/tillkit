@@ -329,17 +329,17 @@ The `ROOT` screen downloads Magisk (topjohnwu, GPL-3.0-or-later). TillKit does n
 
 ## Check USB registration on macOS
 
-From the repository root, run the following command with Python 3. The arguments are the USB vendor and product IDs in hexadecimal.
+From the repository root, run the following command as a Rust example. The arguments are the USB vendor and product IDs in hexadecimal.
 
 ```sh
-python3 tools/macos_usb_check.py 05c6 9008
+cargo run --locked -p ltbox-device --example macos_usb_check -- 05c6 9008
 ```
 
-The script samples the macOS USB registry 61 times at half-second intervals over about 30 seconds. It never opens the USB device or sends commands to it. It does not print or save serial numbers or raw logs.
+The example samples the macOS USB registry 61 times at half-second intervals over about 30 seconds. It never opens the USB device or sends commands to it. It does not print or save serial numbers or raw logs.
 
 - `same registry entry` means exactly one matching entry with the same ID appeared in every sample.
 - `changed` means an entry appeared, disappeared or changed ID.
 - `absent` means no sample contained a match.
-- `multiple matches` or `missing registry ID` means the script cannot track a single device.
+- `multiple matches` or `missing registry ID` means the example cannot track a single device.
 
 Brief changes between samples may go undetected. The result does not establish ADB connectivity, data transfer, firmware compatibility or installation support.

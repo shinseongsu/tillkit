@@ -234,10 +234,10 @@ TillKit은 LTBox와 같은 [GPL-3.0-or-later](LICENSE)를 따릅니다. 원저�
 
 ## macOS에서 USB 연결 상태 확인
 
-저장소 루트에서 Python 3으로 아래 명령을 실행하세요. 두 인수는 확인할 장치의 USB 공급업체 ID와 제품 ID입니다(16진수).
+저장소 루트에서 아래 Rust 예제를 실행하세요. 두 인수는 확인할 장치의 USB 공급업체 ID와 제품 ID입니다(16진수).
 
 ```sh
-python3 tools/macos_usb_check.py 05c6 9008
+cargo run --locked -p ltbox-device --example macos_usb_check -- 05c6 9008
 ```
 
 약 30초 동안 macOS의 USB 등록 정보를 0.5초 간격으로 61회 읽습니다. USB 장치를 직접 열거나 단말기에 명령을 보내지 않습니다. 일련번호와 원본 로그는 출력하거나 저장하지 않습니다.
